@@ -2,6 +2,24 @@
 
 Integration of Mapbox terrain-rgb tiles and style tiles with `@takram/three-geospatial` for rendering 3D terrain meshes on a geospatial globe.
 
+
+## Usage
+
+### In Storybook
+
+1. Run Storybook:
+   ```sh
+   pnpm nx run storybook:storybook --port 6006
+   ```
+
+2. Navigate to: `http://localhost:6006/?path=/story/atmosphere-atmosphere--mapbox`
+
+3. Configure in Controls panel:
+   - **mapbox**: Access token, style selection, globe toggle
+   - **terrain**: Enable 3D, exaggeration, altitude offset, chunk size, zoom levels, lat/lon
+
+4. Default lat-longs are stored in `storybook/src/atmosphere/Atmosphere-Mapbox.tsx` , add your own mapbox API key, clouds not visible by default because the slider starts at 0, crank that up to see clouds.
+
 ## Overview
 
 This implementation demonstrates how to:
@@ -59,21 +77,6 @@ const pos = new Geodetic(radians(lon), radians(lat), elevation).toECEF()
 ```
 
 This ensures accurate positioning on the WGS84 ellipsoid, matching the underlying globe.
-
-## Usage
-
-### In Storybook
-
-1. Run Storybook:
-   ```sh
-   pnpm nx run storybook:storybook --port 6006
-   ```
-
-2. Navigate to: `http://localhost:6006/?path=/story/atmosphere-atmosphere--mapbox`
-
-3. Configure in Controls panel:
-   - **mapbox**: Access token, style selection, globe toggle
-   - **terrain**: Enable 3D, exaggeration, altitude offset, chunk size, zoom levels, lat/lon
 
 ### Code Structure
 
